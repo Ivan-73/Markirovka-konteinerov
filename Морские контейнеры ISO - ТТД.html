@@ -3,347 +3,339 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2. Морские контейнеры ISO - ТТД (Тактико - технические данные) контейнеров</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+  <title>2. Морские контейнеры ISO - 2.1 ТТД контейнеров</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Times+New+Roman&family=Arial:wght@400;700&display=swap');
-    
+    * { box-sizing: border-box; }
     body {
-      background-color: #ffffff;
-      font-family: 'Arial', sans-serif;
-      color: #000;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #ffffff;
+      color: #000000;
       margin: 0;
-      padding: 0;
+      padding: 16px;
     }
-
-    .title-font {
-      font-family: 'Times New Roman', Times, serif;
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      position: relative;
     }
-
+    .logo {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 110px;
+      pointer-events: none;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+      padding: 0 120px;
+    }
+    .header h1 {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 32px;
+      color: #d00000;
+      font-weight: normal;
+      margin: 0 0 2px;
+    }
+    .header h2 {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 26px;
+      color: #d00000;
+      font-weight: normal;
+      margin: 0;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
     table {
       border-collapse: collapse;
       width: 100%;
-      font-size: 13px;
+      min-width: 1060px;
+      table-layout: fixed;
+      font-size: 11.5px;
     }
-
     th, td {
-      border: 1px solid #999999;
-      padding: 4px 6px;
+      border: 1px solid #7f7f7f;
+      padding: 4px 3px;
       text-align: center;
       vertical-align: middle;
-      height: 28px;
+      line-height: 1.2;
     }
-
-    .bg-header-gray {
-      background-color: #e6e6e6;
+    thead th {
+      background: #d9d9d9;
+      font-weight: bold;
+      color: #000;
     }
-
-    .bg-sub-header {
-      background-color: #e6e6e6;
+    .caption-cell {
+      color: #d00000;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 16px;
+      font-weight: normal;
+      background: #d9d9d9;
     }
-
-    .text-table-red {
-      color: #c00000;
-    }
-
-    .text-blue-header {
+    .subhead {
       color: #002060;
       font-weight: bold;
+      font-size: 11px;
     }
-
-    .fraction {
-      display: inline-block;
-      vertical-align: middle;
-      font-size: 0.8em;
-      line-height: 1;
+    .group-label {
+      background: #d9d9d9;
+      font-weight: bold;
+      text-align: center;
     }
-
-    /* Print and export responsive behavior */
+    .param-label {
+      background: #d9d9d9;
+      font-weight: bold;
+      text-align: center;
+    }
+    .empty-no-border {
+      border: none;
+      background: #ffffff;
+    }
     @media print {
-      .no-print {
-        display: none;
-      }
-      body {
-        background: white;
-      }
+      .table-wrap { overflow: visible; }
+      body { padding: 0; }
     }
   </style>
 </head>
-<body class="min-h-screen bg-white text-black p-2 md:p-6 flex flex-col items-center justify-start relative">
+<body>
 
-  <!-- Watermark Logo Top Right -->
-  <div class="absolute top-2 right-4 md:top-4 md:right-8 z-10 w-24 md:w-32">
-    <img src="LOGO_R8_white.png" alt="Logo" class="w-full h-auto opacity-80 select-none pointer-events-none">
+<div class="container">
+  <img src="LOGO_R8_white.png" alt="Logo" class="logo">
+
+  <div class="header">
+    <h1>2. Морские контейнеры ISO</h1>
+    <h2>2.1 ТТД контейнеров</h2>
   </div>
 
-  <div class="w-full max-w-[1240px] relative pt-4">
+  <div class="table-wrap">
+    <table>
+      <colgroup>
+        <col style="width: 68px;">
+        <col style="width: 72px;">
+        <col><col><col><col><col><col><col><col><col><col><col><col>
+      </colgroup>
+      <thead>
+        <tr>
+          <th colspan="2" rowspan="2" class="caption-cell">Табл. 2.1</th>
+          <th colspan="2">20-фут. контейнер</th>
+          <th colspan="2">20-фут. контейнер<br>«Pallet Wide»</th>
+          <th colspan="2">40-фут. контейнер</th>
+          <th colspan="2">40-фут. контейнер<br>«High-Cube»</th>
+          <th colspan="2">45-фут. контейнер<br>«High-Cube»</th>
+          <th colspan="2">40-фут. контейнер<br>«HC Pallet wide»</th>
+        </tr>
+        <tr>
+          <th class="subhead">английская</th>
+          <th class="subhead">метрическая</th>
+          <th class="subhead">английская</th>
+          <th class="subhead">метрическая</th>
+          <th class="subhead">английская</th>
+          <th class="subhead">метрическая</th>
+          <th class="subhead">английская</th>
+          <th class="subhead">метрическая</th>
+          <th class="subhead">английская</th>
+          <th class="subhead">метрическая</th>
+          <th class="subhead">английская</th>
+          <th class="subhead">метрическая</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Внешние размеры -->
+        <tr>
+          <td rowspan="3" class="group-label">внешние<br>размеры</td>
+          <td class="param-label">длина</td>
+          <td>19' 10 ½"</td>
+          <td>6,058 м</td>
+          <td>19' 10 ½"</td>
+          <td>6,058 м</td>
+          <td>40' 0"</td>
+          <td>12,192 м</td>
+          <td>40' 0"</td>
+          <td>12,190 м</td>
+          <td>45' 0"</td>
+          <td>13,716 м</td>
+          <td>40' 0"</td>
+          <td>12,192 м</td>
+        </tr>
+        <tr>
+          <td class="param-label">ширина</td>
+          <td>8' 0"</td>
+          <td>2,438 м</td>
+          <td>8' 0"</td>
+          <td>2,438 м</td>
+          <td>8' 0"</td>
+          <td>2,438 м</td>
+          <td>8' 0"</td>
+          <td>2,438 м</td>
+          <td>8' 0"</td>
+          <td>2,438 м</td>
+          <td>8' 0"</td>
+          <td>2,484 м</td>
+        </tr>
+        <tr>
+          <td class="param-label">высота</td>
+          <td>8' 6"</td>
+          <td>2,591 м</td>
+          <td>8' 6"</td>
+          <td>2,591 м</td>
+          <td>8' 6"</td>
+          <td>2,591 м</td>
+          <td>9' 6"</td>
+          <td>2,896 м</td>
+          <td>9' 6"</td>
+          <td>2,896 м</td>
+          <td>8' 6"</td>
+          <td>2,591 м</td>
+        </tr>
 
-    <!-- Header Section -->
-    <div class="text-center mb-6">
-      <h1 class="title-font text-3xl md:text-4xl text-[#cc0000] tracking-wide font-normal mb-1">
-        Морские контейнеры ISO
-      </h1>
-      <h2 class="title-font text-2xl md:text-3xl text-[#cc0000] tracking-wide font-normal">
-        ТТД (Тактико - технические данные)
-      </h2>
-    </div>
+        <!-- Внутренние размеры -->
+        <tr>
+          <td rowspan="3" class="group-label">внутренние<br>размеры</td>
+          <td class="param-label">длина</td>
+          <td>18' 10 ⁵/₁₆"</td>
+          <td>5,758 м</td>
+          <td>18' 10 ⁵/₁₆"</td>
+          <td>5,898 м</td>
+          <td>39' 5 ⁴⁵/₆₄"</td>
+          <td>12,032 м</td>
+          <td>39' 4"</td>
+          <td>12,000 м</td>
+          <td>44' 4"</td>
+          <td>13,556 м</td>
+          <td>39' 4"</td>
+          <td>12,100 м</td>
+        </tr>
+        <tr>
+          <td class="param-label">ширина</td>
+          <td>7' 8 ¹⁹/₃₂"</td>
+          <td>2,352 м</td>
+          <td>7' 8 ¹⁹/₃₂"</td>
+          <td>2,426 м</td>
+          <td>7' 8 ¹⁹/₃₂"</td>
+          <td>2,352 м</td>
+          <td>7' 7"</td>
+          <td>2,311 м</td>
+          <td>7' 8 ¹⁹/₃₂"</td>
+          <td>2,352 м</td>
+          <td colspan="2" class="empty-no-border"></td>
+        </tr>
+        <tr>
+          <td class="param-label">высота</td>
+          <td>7' 9 ⁵⁷/₆₄"</td>
+          <td>2,385 м</td>
+          <td>7' 9 ⁵⁷/₆₄"</td>
+          <td>2,393 м</td>
+          <td>7' 9 ⁵⁷/₆₄"</td>
+          <td>2,385 м</td>
+          <td>8' 9"</td>
+          <td>2,650 м</td>
+          <td>8' 9 ¹⁵/₁₆"</td>
+          <td>2,698 м</td>
+          <td colspan="2" class="empty-no-border"></td>
+        </tr>
 
-    <!-- Table Container for Responsive Scroll -->
-    <div class="overflow-x-auto shadow-sm border border-gray-300 rounded-sm bg-white">
-      <table class="w-full text-xs md:text-sm border-collapse font-sans">
-        <thead>
-          <!-- Row 1: Header Titles -->
-          <tr class="bg-header-gray text-black">
-            <th rowspan="2" class="w-[10%] text-[#cc0000] title-font text-base md:text-lg font-normal bg-[#e6e6e6]">
-              Табл. 2.1
-            </th>
-            <th colspan="2" class="font-bold py-2 px-1 text-black bg-[#e6e6e6] text-[13px] border-b border-gray-400">
-              20-фут. контейнер
-            </th>
-            <th colspan="2" class="font-bold py-2 px-1 text-black bg-[#e6e6e6] text-[13px] border-b border-gray-400">
-              20-фут. контейнер<br><span class="font-bold">«Pallet Wide»</span>
-            </th>
-            <th colspan="2" class="font-bold py-2 px-1 text-black bg-[#e6e6e6] text-[13px] border-b border-gray-400">
-              40-фут. контейнер
-            </th>
-            <th colspan="2" class="font-bold py-2 px-1 text-black bg-[#e6e6e6] text-[13px] border-b border-gray-400">
-              40-фут. контейнер<br><span class="font-bold">«High-Cube»</span>
-            </th>
-            <th colspan="2" class="font-bold py-2 px-1 text-black bg-[#e6e6e6] text-[13px] border-b border-gray-400">
-              45-фут. контейнер<br><span class="font-bold">«High-Cube»</span>
-            </th>
-            <th colspan="2" class="font-bold py-2 px-1 text-black bg-[#e6e6e6] text-[13px] border-b border-gray-400">
-              40-фут. контейнер<br><span class="font-bold">«HC Pallet wide»</span>
-            </th>
-          </tr>
+        <!-- Дверной проем -->
+        <tr>
+          <td rowspan="2" class="group-label">дверной<br>проем</td>
+          <td class="param-label">ширина</td>
+          <td>7' 8 ⅛"</td>
+          <td>2,343 м</td>
+          <td>7' 8 ⅛"</td>
+          <td>2,374 м</td>
+          <td>7' 8 ⅛"</td>
+          <td>2,343 м</td>
+          <td>7' 6"</td>
+          <td>2,280 м</td>
+          <td>7' 8 ⅛"</td>
+          <td>2,343 м</td>
+          <td>7' 8 ⅛"</td>
+          <td>2,360 м</td>
+        </tr>
+        <tr>
+          <td class="param-label">высота</td>
+          <td>7' 5 ¾"</td>
+          <td>2,280 м</td>
+          <td>7' 5 ¾"</td>
+          <td>2,280 м</td>
+          <td>7' 5 ¾"</td>
+          <td>2,280 м</td>
+          <td>8' 5"</td>
+          <td>2,560 м</td>
+          <td>8' 5 ⁴⁹/₆₄"</td>
+          <td>2,585 м</td>
+          <td>8' 5"</td>
+          <td>2,585 м</td>
+        </tr>
 
-          <!-- Row 2: English / Metric sub-headers -->
-          <tr class="bg-[#e6e6e6] text-[#002060] font-bold text-[12px]">
-            <th class="py-1 px-1 text-[#002060] bg-[#e6e6e6] border-r">английская</th>
-            <th class="py-1 px-1 text-[#002060] bg-[#e6e6e6] border-r">метрическая</th>
-            <th class="py-1 px-1 text-[#002060] bg-[#e6e6e6] border-r">английская</th>
-            <th class="py-1 px-1 text-[#002060] bg-[#e6e6e6] border-r">метрическая</th>
-            <th class="py-1 px-1 text-[#002060] bg-[#e6e6e6] border-r">английская</th>
-            <th class="py-1 px-1 text-[#002060] bg-[#e6e6e6] border-r">метрическая</th>
-            <th class="py-1 px-1 text-[#002060] bg-[#e6e6e6] border-r">английская</th>
-            <th class="py-1 px-1 text-[#002060] bg-[#e6e6e6] border-r">метрическая</th>
-            <th class="py-1 px-1 text-[#002060] bg-[#e6e6e6] border-r">английская</th>
-            <th class="py-1 px-1 text-[#002060] bg-[#e6e6e6] border-r">метрическая</th>
-            <th class="py-1 px-1 text-[#002060] bg-[#e6e6e6] border-r">английская</th>
-            <th class="py-1 px-1 text-[#002060] bg-[#e6e6e6]">метрическая</th>
-          </tr>
-        </thead>
-        <tbody>
-          <!-- Section 1: внешние размеры -->
-          <tr>
-            <td rowspan="3" class="bg-[#e6e6e6] font-bold text-black text-center whitespace-nowrap px-2">
-              внешние<br>размеры
-            </td>
-            <td class="bg-[#e6e6e6] font-bold text-black">длина</td>
-            <td>19' 10 ½"</td>
-            <td>6,058 м</td>
-            <td>19' 10 ½"</td>
-            <td>6,058 м</td>
-            <td>40' 0"</td>
-            <td>12,192 м</td>
-            <td>40' 0"</td>
-            <td>12,190 м</td>
-            <td>45' 0"</td>
-            <td>13,716 м</td>
-            <td>40' 0"</td>
-            <td>12,192 м</td>
-          </tr>
-          <tr>
-            <td class="bg-[#e6e6e6] font-bold text-black">ширина</td>
-            <td>8' 0"</td>
-            <td>2,438 м</td>
-            <td>8' 0"</td>
-            <td>2,438 м</td>
-            <td>8' 0"</td>
-            <td>2,438 м</td>
-            <td>8' 0"</td>
-            <td>2,438 м</td>
-            <td>8' 0"</td>
-            <td>2,438 м</td>
-            <td>8' 0"</td>
-            <td>2,484 м</td>
-          </tr>
-          <tr>
-            <td class="bg-[#e6e6e6] font-bold text-black">высота</td>
-            <td>8' 6"</td>
-            <td>2,591 м</td>
-            <td>8' 6"</td>
-            <td>2,591 м</td>
-            <td>8' 6"</td>
-            <td>2,591 м</td>
-            <td>9' 6"</td>
-            <td>2,896 м</td>
-            <td>9' 6"</td>
-            <td>2,896 м</td>
-            <td>8' 6"</td>
-            <td>2,591 м</td>
-          </tr>
+        <!-- Объем -->
+        <tr>
+          <td colspan="2" class="group-label">объем</td>
+          <td>1,169 фут³</td>
+          <td>33,1 м³</td>
+          <td>1,169 фут³</td>
+          <td>34,2 м³</td>
+          <td>2,385 фут³</td>
+          <td>67,5 м³</td>
+          <td>2,660 фут³</td>
+          <td>75,3 м³</td>
+          <td>3,040 фут³</td>
+          <td>86,1 м³</td>
+          <td colspan="2" class="empty-no-border"></td>
+        </tr>
 
-          <!-- Section 2: внутренние размеры -->
-          <tr>
-            <td rowspan="3" class="bg-[#e6e6e6] font-bold text-black text-center whitespace-nowrap px-2">
-              внутренние<br>размеры
-            </td>
-            <td class="bg-[#e6e6e6] font-bold text-black">длина</td>
-            <td>18' 10 ⁵/₁₆"</td>
-            <td>5,758 м</td>
-            <td>18' 10 ⁵/₁₆"</td>
-            <td>5,898 м</td>
-            <td>39' 5 ⁴⁵/₆₄"</td>
-            <td>12,032 м</td>
-            <td>39' 4"</td>
-            <td>12,000 м</td>
-            <td>44' 4"</td>
-            <td>13,556 м</td>
-            <td>39' 4"</td>
-            <td>12,100 м</td>
-          </tr>
-          <tr>
-            <td class="bg-[#e6e6e6] font-bold text-black">ширина</td>
-            <td>7' 8 19/32"</td>
-            <td>2,352 м</td>
-            <td>7' 8 19/32"</td>
-            <td>2,426 м</td>
-            <td>7' 8 19/32"</td>
-            <td>2,352 м</td>
-            <td>7' 7"</td>
-            <td>2,311 м</td>
-            <td>7' 8 19/32"</td>
-            <td>2,352 м</td>
-            <td colspan="2" class="bg-white border-0"></td>
-          </tr>
-          <tr>
-            <td class="bg-[#e6e6e6] font-bold text-black">высота</td>
-            <td>7' 9 57/64"</td>
-            <td>2,385 м</td>
-            <td>7' 9 57/64"</td>
-            <td>2,393 м</td>
-            <td>7' 9 57/64"</td>
-            <td>2,385 м</td>
-            <td>8' 9"</td>
-            <td>2,650 м</td>
-            <td>8' 9 15/16"</td>
-            <td>2,698 м</td>
-            <td colspan="2" class="bg-white border-0"></td>
-          </tr>
+        <!-- Максимальный вес брутто -->
+        <tr>
+          <td colspan="2" class="group-label">максимальный<br>вес брутто</td>
+          <td>66'139 фунт</td>
+          <td>30'400 кг</td>
+          <td>66'139 фунт</td>
+          <td>30'480 кг</td>
+          <td>66'139 фунт</td>
+          <td>30'400 кг</td>
+          <td>68'008 фунт</td>
+          <td>30'848 кг</td>
+          <td>66'139 фунт</td>
+          <td>30'400 кг</td>
+          <td colspan="2" class="empty-no-border"></td>
+        </tr>
 
-          <!-- Section 3: дверной проем -->
-          <tr>
-            <td rowspan="2" class="bg-[#e6e6e6] font-bold text-black text-center whitespace-nowrap px-2">
-              дверной<br>проем
-            </td>
-            <td class="bg-[#e6e6e6] font-bold text-black">ширина</td>
-            <td>7' 8 ⅛"</td>
-            <td>2,343 м</td>
-            <td>7' 8 ⅛"</td>
-            <td>2,374 м</td>
-            <td>7' 8 ⅛"</td>
-            <td>2,343 м</td>
-            <td>7' 6"</td>
-            <td>2,280 м</td>
-            <td>7' 8 ⅛"</td>
-            <td>2,343 м</td>
-            <td>7' 8 ⅛"</td>
-            <td>2,360 м</td>
-          </tr>
-          <tr>
-            <td class="bg-[#e6e6e6] font-bold text-black">высота</td>
-            <td>7' 5 ¾"</td>
-            <td>2,280 м</td>
-            <td>7' 5 ¾"</td>
-            <td>2,280 м</td>
-            <td>7' 5 ¾"</td>
-            <td>2,280 м</td>
-            <td>8' 5"</td>
-            <td>2,560 м</td>
-            <td>8' 5 49/64"</td>
-            <td>2,585 м</td>
-            <td>8' 5"</td>
-            <td>2,585 м</td>
-          </tr>
+        <!-- Собственный вес -->
+        <tr>
+          <td colspan="2" class="group-label">собственный вес</td>
+          <td>4'850 фунт</td>
+          <td>2'200 кг</td>
+          <td>4'850 фунт</td>
+          <td>2'340 кг</td>
+          <td>8'380 фунт</td>
+          <td>3'800 кг</td>
+          <td>8'598 фунт</td>
+          <td>3'900 кг</td>
+          <td>10'580 фунт</td>
+          <td>4'800 кг</td>
+          <td colspan="2" class="empty-no-border"></td>
+        </tr>
 
-          <!-- Section 4: объем -->
-          <tr>
-            <td colspan="2" class="bg-[#e6e6e6] font-bold text-black text-center">
-              объем
-            </td>
-            <td>1,169 фут³</td>
-            <td>33,1 м³</td>
-            <td>1,169 фут³</td>
-            <td>34,2 м³</td>
-            <td>2,385 фут³</td>
-            <td>67,5 м³</td>
-            <td>2,660 фут³</td>
-            <td>75,3 м³</td>
-            <td>3,040 фут³</td>
-            <td>86,1 м³</td>
-            <td colspan="2" class="bg-white border-0"></td>
-          </tr>
-
-          <!-- Section 5: максимальный вес брутто -->
-          <tr>
-            <td colspan="2" class="bg-[#e6e6e6] font-bold text-black text-center">
-              максимальный<br>вес брутто
-            </td>
-            <td>66'139 фунт</td>
-            <td>30'400 кг</td>
-            <td>66'139 фунт</td>
-            <td>30'480 кг</td>
-            <td>66'139 фунт</td>
-            <td>30'400 кг</td>
-            <td>68'008 фунт</td>
-            <td>30'848 кг</td>
-            <td>66'139 фунт</td>
-            <td>30'400 кг</td>
-            <td colspan="2" class="bg-white border-0"></td>
-          </tr>
-
-          <!-- Section 6: собственный вес -->
-          <tr>
-            <td colspan="2" class="bg-[#e6e6e6] font-bold text-black text-center">
-              собственный вес
-            </td>
-            <td>4'850 фунт</td>
-            <td>2'200 кг</td>
-            <td>4'850 фунт</td>
-            <td>2'340 кг</td>
-            <td>8'380 фунт</td>
-            <td>3'800 кг</td>
-            <td>8'598 фунт</td>
-            <td>3'900 кг</td>
-            <td>10'580 фунт</td>
-            <td>4'800 кг</td>
-            <td colspan="2" class="bg-white border-0"></td>
-          </tr>
-
-          <!-- Section 7: масса груза -->
-          <tr>
-            <td colspan="2" class="bg-[#e6e6e6] font-bold text-black text-center">
-              масса груза
-            </td>
-            <td>61'289 фунт</td>
-            <td>28'200 кг</td>
-            <td>61'289 фунт</td>
-            <td>28'140 кг</td>
-            <td>57'759 фунт</td>
-            <td>26'600 кг</td>
-            <td>58'598 фунт</td>
-            <td>26'580 кг</td>
-            <td>55'559 фунт</td>
-            <td>25'600 кг</td>
-            <td colspan="2" class="bg-white border-0"></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
+        <!-- Масса груза -->
+        <tr>
+          <td colspan="2" class="group-label">масса груза</td>
+          <td>61'289 фунт</td>
+          <td>28'200 кг</td>
+          <td>61'289 фунт</td>
+          <td>28'140 кг</td>
+          <td>57'759 фунт</td>
+          <td>26'600 кг</td>
+          <td>58'598 фунт</td>
+          <td>26'580 кг</td>
+          <td>55'559 фунт</td>
+          <td>25'600 кг</td>
+          <td colspan="2" class="empty-no-border"></td>
+        </tr>
+      </tbody>
+    </table>
   </div>
+</div>
 
 </body>
 </html>
