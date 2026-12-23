@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1. Введение - Контейнерные перевозки</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Times+New+Roman&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      background-color: #f3f4f6;
+      color: #111827;
+    }
+    .slide-aspect {
+      aspect-ratio: 16 / 9;
+    }
+    .slide-fit {
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-start p-2 sm:p-6 bg-slate-200">
+
+  <!-- Top Navigation / Slide Selector Controls -->
+  <div class="mb-4 flex flex-wrap items-center justify-between w-full max-w-6xl bg-white p-3 rounded-lg shadow-sm border border-slate-300">
+    <div class="flex items-center space-x-2">
+      <span class="text-sm font-sans font-medium text-slate-700">Переключение слайдов:</span>
+      <button onclick="switchSlide(1)" id="btn-slide-1" class="px-4 py-1.5 text-sm font-sans font-semibold rounded bg-red-600 text-white transition hover:bg-red-700">
+        Слайд 1 (Преимущества и недостатки)
+      </button>
+      <button onclick="switchSlide(2)" id="btn-slide-2" class="px-4 py-1.5 text-sm font-sans font-semibold rounded bg-slate-200 text-slate-700 transition hover:bg-slate-300">
+        Слайд 2 (Резюме)
+      </button>
+    </div>
+    <div class="flex items-center space-x-2 text-sm font-sans text-slate-500 mt-2 sm:mt-0">
+      <span>Используйте стрелки или кнопки для навигации</span>
+    </div>
+  </div>
+
+  <!-- Slide Presentation Frame -->
+  <div class="w-full max-w-6xl bg-white rounded-md shadow-2xl overflow-hidden relative border border-slate-300 slide-aspect flex flex-col justify-between p-6 sm:p-8 lg:p-10 select-text">
+    
+    <!-- Top Right Watermark / Logo -->
+    <div class="absolute top-0 right-0 w-24 sm:w-32 md:w-36 lg:w-40 pointer-events-none opacity-90">
+      <img src="C:\Users\FLTP\Desktop\Морские контейнеры (сухогруз)\LOGO_R8_white.png" alt="Logo" class="w-full h-auto object-contain">
+    </div>
+
+    <!-- SLIDE 1 CONTENT -->
+    <div id="slide-1" class="w-full h-full flex flex-col justify-start slide-fit">
+      <!-- Title Block -->
+      <div class="text-center mb-3 sm:mb-4">
+        <h1 class="text-2xl sm:text-3xl md:text-4xl text-[#d9383a] font-normal leading-tight tracking-normal">
+        </h1>
+        <h2 class="text-lg sm:text-xl md:text-2xl text-[#d9383a] font-normal mt-1 leading-tight">
+          Преимущества и недостатки контейнеруных перевозок
+        </h2>
+      </div>
+      <!-- Subtitle 1 -->
+      <div class="text-center mb-3 sm:mb-4">
+        <p class="text-sm sm:text-base md:text-lg italic font-semibold text-black">
+          ISO-Контейнеры для перевозки грузов выгодно использовать по ряду причин:
+        </p>
+      </div>
+      <!-- Advantages List -->
+      <div class="space-y-2 sm:space-y-2.5 text-[11px] sm:text-xs md:text-sm lg:text-[15px] text-gray-900 leading-snug max-w-5xl mx-auto pl-2">
+        <p class="text-justify">
+          1) Универсальность. Контейнеры можно использовать для грузов любого типа и практически любого размера;
+        </p>
+        <p class="text-justify">
+          2) Легкость контроля за целостностью, те. пломбирование. Предотвращение хищения;
+        </p>
+        <p class="text-justify">
+          3) Надежная защита содержимого контейнера от любых неожиданностей в дороге, тк. тара герметична. Ценный груз можно оставить на палубе судна или на открытой площадке, и ему ничего не будет угрожать;
+        </p>
+        <p class="text-justify">
+          4) Возможность использовать технику при погрузке и выгрузке. Механизация облегчает работу по перевалке груза и значительно ускоряет ее, тем более ручной труд дорог, поэтому контейнеры дают возможность сэкономить на себестоимости перевозок;
+        </p>
+        <p class="text-justify">
+          5) Относительно низкая цена этого типа упаковки. Стандартный контейнер стоит недорого, позволяя при этом избавиться от многих побочных расходов;
+        </p>
+        <p class="text-justify">
+          6) Упрощенный процесс доставки «door-to-door». Универсальные крепления и стандартный размер позволяют максимально быстро отправить контейнер получателю. Для его перемещения на другой тип транспорта требуется минимум времени и трудозатрат.
+        </p>
+      </div>
+    </div>
+
+    <!-- SLIDE 2 CONTENT -->
+    <div id="slide-2" class="w-full h-full flex flex-col justify-start slide-fit hidden">
+      <!-- Subtitle / Resume Header -->
+      <div class="mb-3 sm:mb-4 pl-2">
+        <p class="text-sm sm:text-base md:text-lg italic text-black">
+          Резюме:
+        </p>
+      </div>
+
+      <!-- Main Summary List -->
+      <div class="space-y-3 sm:space-y-4 text-[11px] sm:text-xs md:text-sm lg:text-[15px] text-gray-900 leading-snug max-w-5xl mx-auto pl-2">
+        <!-- Item 1 -->
+        <div>
+          <p class="text-justify">
+            <span class="italic font-semibold">1) ISO-Контейнер – контейнер отвечающий стандартам ISO (International Organization for Standardization) — международная организация, занимающаяся стандартизацией с 1947 года (Швейцария, Женева);</span>
+          </p>
+          <div class="mt-2 pl-4 space-y-2">
+            <p class="text-justify italic">
+              - <span class="font-semibold">TEU (Twenty-foot Equivalent Unit) - 20-футовый контейнер. Металлическая коробка стандартного размера ( &approx; 6,1м), является условной единицей измерения вместимости контейнеровозов и контейнерных терминалов;</span>
+            </p>
+            <p class="text-justify italic">
+              - <span class="font-semibold">FEU (Fourty-foot Equivalent Unit) - 40-футовый контейнер - единица измерения, равная объему, занимаемому стандартным 40-футовым контейнером ( &approx; 12,2м). Один 40-футовый контейнер FEU равен двум 20-футовым TEU;</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <p class="text-justify italic font-semibold">
+          2) К плюсам контейнерных перевозок относится: универсальность (мультимодальность) перевозок, сохранность, скорость и легкость перевалки, сравнительно низкая цена за доставку большого объема груза;
+        </p>
+
+        <!-- Item 3 -->
+        <p class="text-justify italic font-semibold">
+          3) Главный недостаток контейнеров — необходимость их возврата, те. оплата аренды в оба конца. Для перевозки и обработки необходимы специализированные терминалы, транспорт и механизмы.
+        </p>
+
+        <!-- Good luck signature -->
+        <div class="pt-6 sm:pt-8">
+          <p class="text-sm sm:text-base md:text-lg italic font-semibold text-black">
+            Удачи!
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Keyboard navigation hint & bottom buttons -->
+  <div class="mt-4 flex items-center justify-between w-full max-w-6xl text-xs text-slate-500 font-sans">
+    <button onclick="prevSlide()" class="px-3 py-1 bg-white border border-slate-300 rounded shadow-sm hover:bg-slate-50">
+      &larr; Предыдущий
+    </button>
+    <span>Слайд <span id="current-slide-num">1</span> из 2</span>
+    <button onclick="nextSlide()" class="px-3 py-1 bg-white border border-slate-300 rounded shadow-sm hover:bg-slate-50">
+      Следующий &rarr;
+    </button>
+  </div>
+
+  <script>
+    let currentSlide = 1;
+
+    function switchSlide(slideNum) {
+      currentSlide = slideNum;
+      const slide1 = document.getElementById('slide-1');
+      const slide2 = document.getElementById('slide-2');
+      const btn1 = document.getElementById('btn-slide-1');
+      const btn2 = document.getElementById('btn-slide-2');
+      const slideNumDisplay = document.getElementById('current-slide-num');
+
+      if (slideNum === 1) {
+        slide1.classList.remove('hidden');
+        slide2.classList.add('hidden');
+        
+        btn1.className = "px-4 py-1.5 text-sm font-sans font-semibold rounded bg-red-600 text-white transition hover:bg-red-700";
+        btn2.className = "px-4 py-1.5 text-sm font-sans font-semibold rounded bg-slate-200 text-slate-700 transition hover:bg-slate-300";
+        slideNumDisplay.innerText = "1";
+      } else {
+        slide1.classList.add('hidden');
+        slide2.classList.remove('hidden');
+
+        btn2.className = "px-4 py-1.5 text-sm font-sans font-semibold rounded bg-red-600 text-white transition hover:bg-red-700";
+        btn1.className = "px-4 py-1.5 text-sm font-sans font-semibold rounded bg-slate-200 text-slate-700 transition hover:bg-slate-300";
+        slideNumDisplay.innerText = "2";
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) switchSlide(currentSlide - 1);
+    }
+
+    function nextSlide() {
+      if (currentSlide < 2) switchSlide(currentSlide + 1);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'Space') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        prevSlide();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3. Маркировка контейнеров ISO</title>
+<style>
+    * { box-sizing: border-box; }
+    body {
+        font-family: "Times New Roman", Times, serif;
+        background: #e8e8e8;
+        margin: 0;
+        padding: 12px;
+        font-size: 13px;
+        line-height: 1.35;
+        color: #111;
+    }
+    .slide {
+        max-width: 1280px;
+        margin: 0 auto;
+        background: #fff;
+        padding: 18px 24px 24px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+        position: relative;
+    }
+
+    /* Top-right logo */
+    .top-right-logo {
+        position: absolute;
+        top: 8px;
+        right: 12px;
+        width: 110px;
+        height: auto;
+        pointer-events: none;
+    }
+    .top-right-logo img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    /* Title */
+    .title-block {
+        text-align: center;
+        margin-bottom: 10px;
+        padding: 0 130px;
+    }
+    .title-block h1 {
+        font-size: 1.9em;
+        color: #c00000;
+        font-weight: normal;
+        margin: 0 0 2px;
+    }
+    .title-block h2 {
+        font-size: 1.3em;
+        color: #c00000;
+        font-weight: normal;
+        margin: 0;
+    }
+
+    /* Layout grid */
+    .layout {
+        display: grid;
+        grid-template-columns: 1.1fr 1.0fr 1.0fr;
+        gap: 12px;
+        align-items: start;
+    }
+
+    .col-left, .col-center, .col-right {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    /* Container diagram */
+    .diagram-box {
+        border: 1px solid #ccc;
+        background: #fff;
+        padding: 4px;
+        text-align: center;
+    }
+    .diagram-box img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    /* Table common */
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        background: #fff;
+        font-size: 0.82em;
+    }
+    th, td {
+        border: 1px solid #333;
+        padding: 2px 5px;
+        vertical-align: middle;
+    }
+    th {
+        background: #f0f0f0;
+        font-weight: bold;
+        text-align: center;
+    }
+    .tbl-title {
+        font-weight: bold;
+        text-align: center;
+        background: #f8f8f8;
+        font-size: 0.95em;
+        padding: 3px 4px;
+    }
+    .tbl-sub {
+        text-align: center;
+        font-style: italic;
+        font-weight: bold;
+        background: #fff;
+        padding: 2px 4px;
+    }
+    .red { color: #c00000; }
+    .center { text-align: center; }
+    .left { text-align: left; }
+    .bold { font-weight: bold; }
+    .italic { font-style: italic; }
+
+    /* Table 3.3 / 3.4 */
+    .table-33 td, .table-33 th { text-align: center; }
+    .table-34 td, .table-34 th { text-align: center; }
+    .table-34 .subhead { background: #e8e8e8; font-weight: bold; }
+    .table-35 td.left { text-align: left; }
+    .table-35 td.group { font-weight: bold; text-align: left; }
+
+    /* Caption under ID diagram */
+    .caption {
+        text-align: center;
+        color: #c00000;
+        font-style: italic;
+        font-size: 0.95em;
+        line-height: 1.3;
+        padding: 2px 0;
+    }
+    .caption b { font-style: normal; }
+
+    /* Formula */
+    .formula {
+        text-align: center;
+        color: #c00000;
+        font-style: italic;
+        font-size: 0.98em;
+        line-height: 1.3;
+        padding: 2px 0 4px;
+    }
+    .formula b { font-style: normal; }
+
+    /* Copy bar */
+    .copy-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        margin: 14px 0 6px;
+        padding: 8px;
+        background: #f8f8f8;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        position: sticky;
+        bottom: 0;
+        z-index: 10;
+    }
+    .copy-bar button {
+        padding: 9px 16px;
+        font-size: 0.9em;
+        font-family: inherit;
+        border: 1px solid #2a6ebb;
+        background: #2a6ebb;
+        color: #fff;
+        border-radius: 5px;
+        cursor: pointer;
+        min-width: 130px;
+    }
+    .copy-bar button:hover { background: #1d5a9e; }
+    .toast {
+        position: fixed;
+        bottom: 70px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #333;
+        color: #fff;
+        padding: 9px 20px;
+        border-radius: 6px;
+        font-size: 0.85em;
+        font-family: sans-serif;
+        opacity: 0;
+        transition: opacity 0.25s;
+        pointer-events: none;
+        z-index: 100;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 1000px) {
+        .layout { grid-template-columns: 1fr; }
+        .top-right-logo { width: 80px; }
+        .title-block { padding: 0 90px 0 0; }
+    }
+    @media print {
+        .copy-bar, .toast { display: none !important; }
+        body { background: #fff; padding: 0; }
+        .slide { box-shadow: none; padding: 0; }
+    }
+</style>
+</head>
+<body>
+
+<div class="slide" id="documentContent">
+
+    <!-- Top-right logo -->
+    <div class="top-right-logo">
+        <img src="LOGO_R8_white.png" alt="R8 Logo">
+    </div>
+
+    <!-- Title -->
+    <div class="title-block">
+        <h1>3. Маркировка контейнеров ISO</h1>
+        <h2>3.2 Кодировка ID Number and ISO Code</h2>
+    </div>
+
+    <div class="layout">
+
+        <!-- LEFT COLUMN -->
+        <div class="col-left">
+            <div class="diagram-box">
+                <img src="Logo_1.png" alt="Маркировка контейнера ISO">
+            </div>
+
+            <table class="table-31">
+                <tr>
+                    <td colspan="3" class="tbl-title">Табл. 3.1 <span class="red">Префикс</span> (4 буквы)</td>
+                </tr>
+                <tr>
+                    <td colspan="3" class="tbl-sub">
+                        BIC-code (3 буквы) + Идентификатор (1 буква)
+                    </td>
+                </tr>
+                <tr>
+                    <th>Префикс</th>
+                    <th>Владелец</th>
+                    <th>Полное наименование владельца</th>
+                </tr>
+                <tr><td class="center">LU</td><td class="center">ACL</td><td>Atlantic Container Line</td></tr>
+                <tr><td class="center">ACXU</td><td></td><td>Atlantic Cargo</td></tr>
+                <tr><td class="center">ADCU</td><td></td><td>GE SeaCo</td></tr>
+                <tr><td class="center">AKLU</td><td class="center">K Line</td><td>Kawasaki Kisen Kaisha, Ltd.</td></tr>
+                <tr><td class="center">ALLU</td><td></td><td>Allied Container Network</td></tr>
+            </table>
+        </div>
+
+        <!-- CENTER COLUMN -->
+        <div class="col-center">
+            <div class="diagram-box">
+                <img src="Logo_2.png" alt="Кодировка ID Number и ISO Code">
+            </div>
+
+            <div class="caption">
+                Серийный номер (Serial number)- 6 цифр<br>
+                <b>Контрольная цифра (Check digit) – 1 цифра</b>
+            </div>
+
+            <table class="table-32">
+                <tr>
+                    <td colspan="2" class="tbl-title">Табл. 3.2 <span class="red">Идентификатор оборудования</span> (1 буква)</td>
+                </tr>
+                <tr>
+                    <th>Код</th>
+                    <th>Пояснение</th>
+                </tr>
+                <tr><td class="center">U</td><td>для всех грузовых контейнеров</td></tr>
+                <tr><td class="center">J</td><td>для съемного оборудования универсалов</td></tr>
+                <tr><td class="center">Z</td><td>для трейлеров и шасси</td></tr>
+                <tr><td class="center">R</td><td>для рефрижераторных контейнеров</td></tr>
+            </table>
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="col-right">
+            <div class="formula">
+                Код контейнера-4зн (ISO Code) =<br>
+                <b>Кода размера (2 циф) + Кода типа (2 зн)</b>
+            </div>
+
+            <table class="table-33">
+                <tr>
+                    <td colspan="3" class="tbl-title">
+                        Табл. 3.3 <span class="red">Первый знак</span> кода ISO<br>
+                        (Длина контейнера)
+                    </td>
+                </tr>
+                <tr>
+                    <th>Код</th>
+                    <th>Длина (мм)</th>
+                    <th>Футы</th>
+                </tr>
+                <tr><td>2</td><td>2991</td><td>20</td></tr>
+                <tr><td>3</td><td>9125</td><td>30</td></tr>
+                <tr><td>4</td><td>12192</td><td>40</td></tr>
+                <tr><td>L</td><td>13716</td><td>45</td></tr>
+            </table>
+
+            <table class="table-34">
+                <tr>
+                    <td colspan="4" class="tbl-title">
+                        Табл. 3.4 <span class="red">Второй знак</span> кода ISO<br>
+                        (Ширина и высота контейнера)
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" class="subhead">Код</td>
+                    <td colspan="2" class="subhead">Высота</td>
+                </tr>
+                <tr>
+                    <td colspan="2" class="subhead">Ширина</td>
+                    <td class="subhead">мм</td>
+                    <td class="subhead">Футы,<br>дюймы</td>
+                </tr>
+                <tr>
+                    <td>2438мм</td>
+                    <td>&gt; 2438мм<br>&lt; 2500мм</td>
+                    <td>2438</td>
+                    <td>8'</td>
+                </tr>
+                <tr><td>0</td><td></td><td>2438</td><td>8'</td></tr>
+                <tr><td>2</td><td>C</td><td>2591</td><td>8'6''</td></tr>
+                <tr><td>5</td><td>E</td><td>2895</td><td>9'6'' (HC)</td></tr>
+                <tr><td>8</td><td></td><td>1295</td><td>4'3''</td></tr>
+            </table>
+
+            <table class="table-35">
+                <tr>
+                    <td colspan="2" class="tbl-title">
+                        Табл. 3.5 <span class="red">Коды типа</span> контейнеров ISO (2 символа)
+                    </td>
+                </tr>
+                <tr>
+                    <th>Код</th>
+                    <th>Пояснение</th>
+                </tr>
+                <tr><td colspan="2" class="group">GP – Контейнер общего назначения без вентиляции</td></tr>
+                <tr><td class="center">G0</td><td class="left">Один торец или оба открыты</td></tr>
+                <tr><td class="center">G1</td><td class="left">Пассивная вентиляция вверху</td></tr>
+                <tr><td class="center">G2</td><td class="left">Торец и боковые стороны открыты</td></tr>
+                <tr><td class="center">G3</td><td class="left">Торец и боковые стороны не полностью</td></tr>
+                <tr><td colspan="2" class="group">VH - Контейнер общего назначения с вентиляцией</td></tr>
+                <tr><td class="center">V0</td><td class="left">Немеханическая вентиляция вверху и низу</td></tr>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+</script>
+
+</body>
+</html>
